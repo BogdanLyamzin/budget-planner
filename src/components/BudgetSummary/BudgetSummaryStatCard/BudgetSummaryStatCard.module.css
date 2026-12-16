@@ -1,0 +1,45 @@
+.card {
+  display: grid;
+  align-content: space-between;
+  gap: 0.5rem;
+  padding: clamp(0.75rem, 2vw, 1.125rem);
+  border-radius: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.value {
+  font-size: clamp(1.375rem, 4vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.blue {
+  background-color: #eaf1ff;
+  color: #23449c;
+}
+
+.orange {
+  background-color: #fff1e5;
+  color: #923d12;
+}
+
+.green {
+  background-color: #e5f7ef;
+  color: #176444;
+}
+
+.red {
+  background-color: #ffecee;
+  color: #a4263d;
+}
+
+.purple {
+  background-color: #f0ebff;
+  color: #5836a5;
+}

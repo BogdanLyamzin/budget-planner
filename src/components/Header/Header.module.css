@@ -1,0 +1,28 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.icon {
+  display: grid;
+  flex: 0 0 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border-radius: 0.875rem;
+  background-color: #294db5;
+  color: #fff;
+  box-shadow: 0 4px 10px #294db52e;
+}
+
+.title {
+  font-size: clamp(1.5rem, 5vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.description {
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}

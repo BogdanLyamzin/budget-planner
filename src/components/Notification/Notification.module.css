@@ -1,0 +1,30 @@
+.notification {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.notification svg {
+  flex-shrink: 0;
+}
+
+.info {
+  background-color: #eaf1ff;
+  color: #23449c;
+}
+
+.warning {
+  background-color: #ffecee;
+  color: #a4263d;
+}
+
+.success {
+  background-color: #e5f7ef;
+  color: #176444;
+}

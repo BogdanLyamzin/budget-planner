@@ -1,0 +1,11 @@
+.container {
+  width: min(100% - 2rem, 56.25rem);
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 5vw, 3rem);
+}
+
+.main {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btn">Click me <span>0</span> times</button>
+     <script>
+      const btn = document.querySelector("#btn");
+
+      btn.addEventListener("click", (e)=> {
+        const textContainer = e.target.querySelector("span");
+        const counter = textContainer.textContent;
+        textContainer.textContent = Number(counter) + 1;
+      })
+    </script>
+</body>
+</html>
