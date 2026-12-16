@@ -1,11 +1,11 @@
 import type { ExchangeRate } from "../types/currency";
 
-const base_url = "https://api.frankfurter.dev/v2";
+const apiUrl = import.meta.env.VITE_CURRENCY_API_URL;
 
 export async function fetchExchangeRate(
   currency: string,
 ): Promise<ExchangeRate> {
-  const response = await fetch(`${base_url}/rate/USD/${currency}`);
+  const response = await fetch(`${apiUrl}/rate/USD/${currency}`);
   if (!response.ok) {
     throw new Error("Failed fetch exchange rate");
   }
