@@ -1,4 +1,4 @@
-import { useState, useId } from "react";
+import { useState, useId, type ChangeEvent } from "react";
 
 type ExpenseType = {
   amount: number;
@@ -30,7 +30,9 @@ export function ExpenseForm({ expenses, onSubmit }: ExpenseFormProps) {
     setAmount("");
   };
 
-  const handleAmountChange = (event) => setAmount(event.target.value);
+  const handleAmountChange = (event: ChangeEvent<HTMLInputElement>) => {
+    setAmount(event.currentTarget.value);
+  };
 
   return (
     <form action={handleSubmit}>

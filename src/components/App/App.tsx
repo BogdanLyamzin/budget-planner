@@ -9,6 +9,8 @@ import type { Expense } from "@/types/budget";
 
 import { initialAmounts, resetAmounts } from "./data";
 
+import type  {ExpenseCategory} from "./data";
+
 import styles from "./App.module.css";
 
 export function App() {

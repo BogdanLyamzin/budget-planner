@@ -5,7 +5,7 @@ export const initialAmounts = {
   other: 150,
 };
 
-type ExpenseCategory = keyof typeof initialAmounts;
+export type ExpenseCategory = keyof typeof initialAmounts;
 
 export const resetAmounts: typeof initialAmounts = {
   food: 0,
