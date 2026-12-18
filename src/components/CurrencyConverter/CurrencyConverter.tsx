@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { CurrencyForm } from "../CurrencyForm/CurrencyForm";
 import { Section } from "../Section/Section";
 
 import { fetchExchangeRate } from "../../services/currencyService";
@@ -15,47 +16,41 @@ export function CurrencyConverter({ expenses }: CurrencyConverterProps) {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
 
-  const handleConvert = async (formData: FormData) => {
-    const currency = formData.get("currency");
-    if (typeof currency !== "string") {
-      return;
-    }
+  const handleConvert = async (currency: string) => {
+    let timeoutId: number | undefined;
+
     try {
       setIsLoading(true);
       setExchangeRate(null);
       setIsError(false);
-      const data = await fetchExchangeRate(currency);
+
+      const requestTimeout = new Promise<never>((_, reject) => {
+        timeoutId = window.setTimeout(() => {
+          reject(new Error("Exchange rate request timed out"));
+        }, 10_000);
+      });
+      const data = await Promise.race([fetchExchangeRate(currency), requestTimeout]);
       setExchangeRate(data);
     } catch {
-        setIsError(true);
+      setIsError(true);
     } finally {
+      window.clearTimeout(timeoutId);
       setIsLoading(false);
     }
   };
 
   return (
     <Section title="Currency converter">
-      <form action={handleConvert}>
-        <select name="currency">
-          <option value="USD">USD</option>
-          <option value="EUR">EUR</option>
-          <option value="GBP">GBP</option>
-          <option value="PLN">PLN</option>
-          <option value="UAH">UAH</option>
-        </select>
-        <button type="submit" disabled={isLoading}>
-          {isLoading ? "Converting..." : "Convert"}
-        </button>
+      <CurrencyForm onConvert={handleConvert} isLoading={isLoading} />
 
-        {isError && <p>Falied to fetch exchange rate</p>}
+      {isError && <p>Failed to fetch exchange rate. Try again.</p>}
 
-        {exchangeRate && (
-          <p>
-            Converted expenses: {(expenses * exchangeRate.rate).toFixed(2)}{" "}
-            {exchangeRate.quote}
-          </p>
-        )}
-      </form>
+      {exchangeRate && (
+        <p>
+          Converted expenses: {(expenses * exchangeRate.rate).toFixed(2)}{" "}
+          {exchangeRate.quote}
+        </p>
+      )}
     </Section>
   );
 }
